@@ -1,0 +1,35 @@
+# Ambiente local de desenvolvimento. As senhas abaixo não devem ser usadas fora dele.
+name: seguro-veiculos
+
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart
+    environment:
+      ORACLE_PASSWORD: oracle_dev
+      APP_USER: seguro
+      APP_USER_PASSWORD: seguro_dev
+    ports:
+      - "127.0.0.1:1521:1521"
+    volumes:
+      - oracle-dados:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  segurados:
+    image: node:22-alpine
+    command: npx --yes json-server@0.17.4 --host 0.0.0.0 --port 3001 /mock/segurados.json
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - ./mock:/mock:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/segurados"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+volumes:
+  oracle-dados:

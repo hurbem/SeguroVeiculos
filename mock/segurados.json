@@ -1,0 +1,8 @@
+{
+  "segurados": [
+    { "id": "52998224725", "nome": "Maria Silva", "idade": 35 },
+    { "id": "11144477735", "nome": "João Souza", "idade": 52 },
+    { "id": "12345678909", "nome": "Ana Oliveira", "idade": 24 },
+    { "id": "98765432100", "nome": "Hurbem Pinto", "idade": 41 }
+  ]
+}
